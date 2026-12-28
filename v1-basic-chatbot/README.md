@@ -188,6 +188,10 @@ npm install -g vercel
 
 ### Deploy your application
 
+In Vercel, set the project's Root Directory to `v1-basic-chatbot`. This folder
+contains the Vercel configuration that deploys the frontend and API together.
+Run the deployment command from this folder, not from `frontend`.
+
 ```bash
 vercel
 ```
@@ -195,8 +199,11 @@ vercel
 First time setup:
 1. Log in with your GitHub account
 2. Create a new project when prompted
-3. Accept default settings
+3. Set the Root Directory to `v1-basic-chatbot`
 4. Say **No** when asked to link to the original repo, then run `vercel git connect` and choose your own repo
+
+For local development, the frontend proxies API requests to `localhost:8000`.
+On Vercel, the deployment routes `/api/*` to the FastAPI function instead.
 
 ### Set environment variables
 
