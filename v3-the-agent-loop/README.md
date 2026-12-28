@@ -197,18 +197,29 @@ The Message component shows a "Show reasoning" button when the agent used tools:
 
 ## Deploying to Vercel
 
-**Note:** Vercel's serverless environment resets between requests, so documents need to be re-indexed on each cold start. For production, consider using Qdrant Cloud for persistent storage.
+The frontend and FastAPI backend are in separate directories, so deploy them as
+two Vercel projects. The backend project serves the API; the frontend project
+serves the website and proxies `/api/*` requests to the backend.
 
-```bash
-# From the repo root
-vercel
+### Backend project
 
-# Set your environment variable
-vercel env add OPENAI_API_KEY
+Keep the backend project's Root Directory set to
+`studybuddy/v3-the-agent-loop` (relative to the repository root). Add
+`OPENAI_API_KEY` under **Settings → Environment Variables**, then deploy.
+Confirm the API is available at `https://<backend-domain>/api/status`.
 
-# Deploy to production
-vercel --prod
-```
+### Frontend project
+
+Create a second Vercel project from the same Git repository and set its Root
+Directory to `studybuddy/v3-the-agent-loop/frontend`. Add a `BACKEND_URL`
+environment variable containing the backend's origin only, for example
+`https://<backend-domain>` (do not include `/api`). Deploy the frontend project
+and use its domain for the website.
+
+The frontend uses `BACKEND_URL` in production. Without it, the rewrite defaults
+to `http://127.0.0.1:8000` for local development. Vercel's in-memory Qdrant
+database is temporary, so documents are re-indexed when the backend starts; use
+a persistent Qdrant service for production workloads.
 
 ## Customizing Your StudyBuddy
 
