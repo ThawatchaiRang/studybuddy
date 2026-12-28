@@ -28,6 +28,7 @@ dependencies = [
     # Persistence (v6+)
     "sqlalchemy>=2.0.0",
     "psycopg2-binary>=2.9.0",  # PostgreSQL driver for Vercel Postgres
+    "psycopg[binary]>=3.1.8",
 ]
 
 [build-system]
