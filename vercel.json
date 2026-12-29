@@ -2,17 +2,17 @@
   "version": 2,
   "builds": [
     {
-      "src": "v7-deep-agents/api/index.py",
+      "src": "v10-full-stack/api/index.py",
       "use": "@vercel/python"
     },
     {
-      "src": "v7-deep-agents/frontend/package.json",
+      "src": "v10-full-stack/frontend/package.json",
       "use": "@vercel/next"
     }
   ],
   "routes": [
-    { "src": "/api/(.*)", "dest": "/v7-deep-agents/api/index.py" },
-    { "src": "/(.*)", "dest": "/v7-deep-agents/frontend/$1" }
+    { "src": "/api/(.*)", "dest": "/v10-full-stack/api/index.py" },
+    { "src": "/(.*)", "dest": "/v10-full-stack/frontend/$1" }
   ],
   "git": {
     "deploymentEnabled": {
